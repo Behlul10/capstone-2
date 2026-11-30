@@ -1,10 +1,13 @@
+package ui;
+
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class DisplayScreens {
-    Scanner myScanner;
+    Scanner myScanner = new Scanner(System.in);
+
     private DisplayScreens(){
-        Scanner myScanner = new Scanner(System.in);
+
     }
 
     public String displayHomeScreen(){
@@ -92,6 +95,21 @@ public class DisplayScreens {
         String toast = myScanner.nextLine();
 
     }
+
+    public void meatMenu(){
+        System.out.println("""
+                Your meat options:
+                 1) Meats
+                 2) steak
+                 3) ham
+                 4) salami
+                 5) roast beef
+                 6) chicken
+                 7) bacon
+                 
+                """);
+    }
+
     public void displayDrinkScreen(){
 
     }

@@ -1,3 +1,5 @@
+import models.Cart;
+
 public class MainApplication {
     Cart userCart = new Cart();
 

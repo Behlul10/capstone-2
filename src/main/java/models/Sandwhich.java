@@ -1,7 +1,9 @@
+package models;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 
-public class Sandwhich implements Item{
+public class Sandwhich implements Item {
     private BigDecimal price;
     private String name;
     private Boolean isToasted;
