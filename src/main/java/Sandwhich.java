@@ -4,9 +4,10 @@ import java.util.ArrayList;
 public class Sandwhich implements Item{
     private BigDecimal price;
     private String name;
+    private Boolean isToasted;
+    private Boolean isTopping;
     private Enum breadSizes;
     private Enum breadTypes;
-    private boolean isTopping;
     private ArrayList<Topping> toppings;
 
     public void Sandwhich(String name, Enum breadSizes, Enum breadTypes, boolean isTopping){

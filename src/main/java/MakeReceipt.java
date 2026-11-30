@@ -11,8 +11,4 @@ public class MakeReceipt {
     public String displayOrderDetails(){
         return "";
     }
-
-    public String calculateTotalCost(){
-        return "";
-    }
 }

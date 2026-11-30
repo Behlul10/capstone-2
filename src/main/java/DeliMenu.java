@@ -1,7 +1,6 @@
-import java.awt.*;
 import java.util.ArrayList;
 
-public class Menu {
+public class DeliMenu {
     private static ArrayList<String> sandwhiches;
     private static ArrayList<String> drinks;
     private static ArrayList<String> chips;
