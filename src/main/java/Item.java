@@ -1,4 +1,7 @@
-package PACKAGE_NAME;
+import java.math.BigDecimal;
 
-public class Item {
+public interface Item {
+    public BigDecimal getValue();
+
+    public String getName();
 }
