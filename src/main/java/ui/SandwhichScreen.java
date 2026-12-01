@@ -98,6 +98,7 @@ public class SandwhichScreen {
         } while (picked == null);
         return picked;
     }
+
     public RegularToppings otherMenu(Scanner methodScanner) {
         int userInput = 0;
         RegularToppings picked = null;
@@ -118,6 +119,7 @@ public class SandwhichScreen {
         } while (picked == null);
         return picked;
     }
+
     public Sauce sauceMenu(Scanner methodScanner) {
         int userInput = 0;
         Sauce picked = null;
@@ -179,7 +181,7 @@ public class SandwhichScreen {
                 case "2" -> breadType = "wheat";
                 case "3" -> breadType = "Rye";
                 case "4" -> breadType = "wrap";
-                default -> {
+          `      default -> {
                     System.out.println("invalid input");
                     yield "";
                 }
