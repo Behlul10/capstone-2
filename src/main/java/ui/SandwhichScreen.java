@@ -1,5 +1,8 @@
 package ui;
 
+import models.Cheese;
+import models.Meat;
+
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -48,46 +51,54 @@ public class SandwhichScreen {
                 case "2" -> cheeseMenu(methodScanner);
                 case "3" -> otherMenu(methodScanner);
                 case "4" -> sauceMenu(methodScanner);
-                case "5" -> null;
+                case "5" -> "done";
                 default -> {
                     System.out.println("Try Again! Invalid selection! NOT ON THE TABLE!");
                     yield null;
                 }
             };
-        } while (true);
+        } while (toppingResult != "done");
     }
 
-    public String meatMenu(Scanner methodScanner) {
-        String userInput;
-        String optionResult;
+    public Meat meatMenu(Scanner methodScanner) {
+        int userInput = 0;
+        Meat picked = null;
         do {
-            System.out.println("""
-                    ##### Meat options ####
-                    1) steak
-                    2) ham
-                    3) salami
-                    4) roast beef
-                    5) chicken
-                    6) turkey bacon
-                    """);
-            userInput = methodScanner.nextLine();
-            optionResult = switch (userInput) {
-                case "1" -> "steak";
-                case "2" -> "ham";
-                case "3" -> "salami";
-                case "4" -> "roast-beef";
-                case "5" -> "chicken";
-                case "6" -> "turley-bacon";
-                default -> {
-                    System.out.println("Try again");
-                    yield "";
-                }
-            };
-        } while(true);
-        return "";
+            for (int i = 0; i < Meat.values().length; i++) {
+                System.out.println(i + 1 +") " + Meat.values()[i]); //loops through each Meat Enum
+            }
+            try{
+                userInput = Integer.parseInt(methodScanner.nextLine());
+            } catch(NumberFormatException e) {
+                System.out.println("Better Luck Typing Next time :)");
+            }
+            if (userInput >= 1 && userInput <= Meat.values().length){
+                picked = Meat.values()[ userInput - 1 ];
+            } else {
+                System.out.println("Try Again!");
+            }
+        } while(picked == null);
+        return picked;
     }
-    public String cheeseMenu(Scanner methodScanner) {
-        return "";
+    public Cheese cheeseMenu(Scanner methodScanner) {
+        int userInput = 0;
+        Cheese picked = null;
+        do {
+            for (int i = 0; i < Cheese.values().length; i++) {
+                System.out.println(i + 1 + ") " + Cheese.values()[i]);
+                try {
+                    userInput = Integer.parseInt(methodScanner.nextLine());
+                } catch (NumberFormatException e) {
+                    System.out.println("Better Luck Typing Next time :D");
+                }
+                if (userInput >= 1 && userInput <= Cheese.values().length){
+                    picked = Cheese.values()[ userInput - 1];
+                } else {
+                    System.out.println("Try Again!");
+                }
+            }
+        } while (picked == null);
+        return picked;
     }
     public String otherMenu(Scanner methodScanner) {
         return "";

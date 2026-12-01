@@ -14,7 +14,7 @@ public class HomeScreen {
                 """);
         String userInput = methodScanner.nextLine();
         switch(userInput) {
-            case "1" -> OrderScreen.displayOrderScreen();
+            case "1" -> OrderScreen.displayOrderScreen(methodScanner);
             case "0" -> { return; }
             default -> System.out.println("Enter a valid option");
         }
