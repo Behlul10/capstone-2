@@ -10,6 +10,7 @@ public class DisplayScreens {
 
     }
 
+    //home screen
     public String displayHomeScreen(){
         String homeScreen = String.format("""
                 Hello! Would you like to 
@@ -20,6 +21,7 @@ public class DisplayScreens {
         return homeScreen;
     }
 
+    //order screen
     public String displayOrderScreen(){
         String orderScreen = String.format("""
                 ---------- Order ----------
