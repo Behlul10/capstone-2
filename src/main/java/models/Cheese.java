@@ -8,7 +8,7 @@ public enum Cheese {
     CHEDDAR("Cheddar"),
     SWISS("Swiss");
 
-    final BigDecimal BASE_PRICE = new BigDecimal("1.00");
+    final BigDecimal BASE_PRICE = new BigDecimal("0.75");
     private final String name;
 
     Cheese(String option) {

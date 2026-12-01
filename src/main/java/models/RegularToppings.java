@@ -1,0 +1,22 @@
+package models;
+
+import java.math.BigDecimal;
+
+public enum RegularToppings {
+    LETTUCE("Lettuce"),
+    Peppers("Peppers"),
+    ONIONS("Onions"),
+    TOMATOES("Tomatoes"),
+    JALAPENOS("Jalapenos"),
+    CUCUMBERS("Cucumbers"),
+    PICKLES("Pickles"),
+    GUACAMOLE("Guacamole"),
+    MUSHROOMS("Mushrooms");
+
+    final BigDecimal BASE_PRICE = new BigDecimal("0");
+    private final String name;
+
+    RegularToppings(String option) {
+        this.name = option;
+    }
+}

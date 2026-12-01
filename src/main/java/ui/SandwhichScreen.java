@@ -1,7 +1,6 @@
 package ui;
 
-import models.Cheese;
-import models.Meat;
+import models.*;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -36,6 +35,8 @@ public class SandwhichScreen {
     }
 
     private String toppingOptions(Scanner methodScanner) {
+        ArrayList<Item> allToppings = new ArrayList<>();
+        boolean breakPoint = true;
         do {
             System.out.println("""
                     Topping options:
@@ -46,18 +47,15 @@ public class SandwhichScreen {
                     5) No toppings
                     """);
             String topping = methodScanner.nextLine();
-            String toppingResult = switch (topping) {
-                case "1" -> meatMenu(methodScanner);
-                case "2" -> cheeseMenu(methodScanner);
-                case "3" -> otherMenu(methodScanner);
-                case "4" -> sauceMenu(methodScanner);
-                case "5" -> "done";
-                default -> {
-                    System.out.println("Try Again! Invalid selection! NOT ON THE TABLE!");
-                    yield null;
-                }
+            switch (topping) {
+                case "1" -> allToppings.add(meatMenu(methodScanner));
+                case "2" -> allToppings.add(cheeseMenu(methodScanner));
+                case "3" -> allToppings.add(otherMenu(methodScanner));
+                case "4" -> allToppings.add(sauceMenu(methodScanner));
+                case "5" -> breakPoint = false;
+                default -> System.out.println("Try Again! Invalid selection! NOT ON THE TABLE!");
             };
-        } while (toppingResult != "done");
+        } while (breakPoint);
     }
 
     public Meat meatMenu(Scanner methodScanner) {
@@ -65,7 +63,7 @@ public class SandwhichScreen {
         Meat picked = null;
         do {
             for (int i = 0; i < Meat.values().length; i++) {
-                System.out.println(i + 1 +") " + Meat.values()[i]); //loops through each Meat Enum
+                System.out.println((i + 1 )+") " + Meat.values()[i]); //loops through each Meat Enum
             }
             try{
                 userInput = Integer.parseInt(methodScanner.nextLine());
@@ -100,11 +98,45 @@ public class SandwhichScreen {
         } while (picked == null);
         return picked;
     }
-    public String otherMenu(Scanner methodScanner) {
-        return "";
+    public RegularToppings otherMenu(Scanner methodScanner) {
+        int userInput = 0;
+        RegularToppings picked = null;
+        do {
+            for (int i = 0; i < RegularToppings.values().length; i++) {
+                System.out.println((i + 1) + ") " + RegularToppings.values()[i]);
+            }
+            try {
+                userInput = Integer.parseInt(methodScanner.nextLine());
+            } catch (NumberFormatException e){
+                System.out.println("Better Luck Typing next Time :]");
+            }
+            if(userInput >= 1 && userInput <= RegularToppings.values().length){
+                picked = RegularToppings.values()[userInput - 1];
+            } else{
+                System.out.println("TRY AGAIN!!");
+            }
+        } while (picked == null);
+        return picked;
     }
-    public String sauceMenu(Scanner methodScanner) {
-        return "";
+    public Sauce sauceMenu(Scanner methodScanner) {
+        int userInput = 0;
+        Sauce picked = null;
+        do {
+            for (int i = 0; i < Sauce.values().length; i++) {
+                System.out.println((i + 1) + ") " + Sauce.values()[i]);
+            }
+            try{
+                userInput = Integer.parseInt(methodScanner.nextLine());
+            } catch(NumberFormatException e) {
+                System.out.println("Better Luck Typing next Time :P");
+            }
+            if (userInput >= 1 && userInput <= Sauce.values().length){
+                picked = Sauce.values()[userInput - 1];
+            } else {
+                System.out.println("TRY AGAIN!!!");
+            }
+        } while(picked == null);
+        return picked;
     }
 
     private int breadSizeOption(Scanner methodScanner) {
