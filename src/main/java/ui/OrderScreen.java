@@ -1,5 +1,8 @@
 package ui;
 
+import models.Drink;
+import models.Sandwhich;
+
 import java.util.Scanner;
 
 public class OrderScreen {
@@ -16,10 +19,10 @@ public class OrderScreen {
                 """);
             userInput = methodScanner.nextLine();
             switch (userInput) {
-                case "1" -> addSandwhich();
-                case "2" -> addDrink();
-                case "3" -> addChips();
-                case "4" -> checkout();
+                case "1" -> SandwhichScreen.displaySandwhichScreen(methodScanner);
+                case "2" -> DrinkScreen.displayDrinkScreen();
+                case "3" -> ChipsScreen.displayChipsScreen();
+                case "4" -> CheckoutScreen.displayCheckoutScreen();
                 case "0" -> {
                     return;
                 }

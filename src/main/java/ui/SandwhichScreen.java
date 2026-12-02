@@ -6,14 +6,18 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class SandwhichScreen {
-    public ArrayList displaySandwhichScreen(Scanner methodScanner) {
+    public static ArrayList displaySandwhichScreen(Scanner methodScanner) {
         ArrayList finalResult = null;
-        String breadType = this.chooseBread(methodScanner);
-        int breadSize = this.breadSizeOption(methodScanner);
-        Boolean isToast = this.getToast(methodScanner);
+        String breadType = chooseBread(methodScanner);
+        finalResult.add(breadType);
+        int breadSize = breadSizeOption(methodScanner);
+        finalResult.add(breadSize);
+        Boolean isToast = getToast(methodScanner);
+        finalResult.add(isToast);
+        return finalResult;
     }
 
-    private Boolean getToast(Scanner methodScanner) {
+    private static Boolean getToast(Scanner methodScanner) {
         Boolean breakPoint = true;
         Boolean isToast;
         do {
@@ -34,8 +38,8 @@ public class SandwhichScreen {
         return isToast;
     }
 
-    private String toppingOptions(Scanner methodScanner) {
-        ArrayList<Item> allToppings = new ArrayList<>();
+    private ArrayList<Topping> toppingOptions(Scanner methodScanner) {
+        ArrayList<Topping> allToppings = new ArrayList<>();
         boolean breakPoint = true;
         do {
             System.out.println("""
@@ -48,14 +52,15 @@ public class SandwhichScreen {
                     """);
             String topping = methodScanner.nextLine();
             switch (topping) {
-                case "1" -> allToppings.add(meatMenu(methodScanner));
-                case "2" -> allToppings.add(cheeseMenu(methodScanner));
-                case "3" -> allToppings.add(otherMenu(methodScanner));
-                case "4" -> allToppings.add(sauceMenu(methodScanner));
+                case "1" -> allToppings.add(new Topping(meatMenu(methodScanner)));
+                case "2" -> allToppings.add(new Topping(cheeseMenu(methodScanner)));
+                case "3" -> allToppings.add(new Topping(otherMenu(methodScanner)));
+                case "4" -> allToppings.add(new Topping(sauceMenu(methodScanner)));
                 case "5" -> breakPoint = false;
                 default -> System.out.println("Try Again! Invalid selection! NOT ON THE TABLE!");
             };
         } while (breakPoint);
+        return allToppings;
     }
 
     public Meat meatMenu(Scanner methodScanner) {
@@ -141,7 +146,7 @@ public class SandwhichScreen {
         return picked;
     }
 
-    private int breadSizeOption(Scanner methodScanner) {
+    private static int breadSizeOption(Scanner methodScanner) {
         int size = 0;
         do {
             System.out.println("""
@@ -164,7 +169,7 @@ public class SandwhichScreen {
         return size;
     }
 
-    private String chooseBread(Scanner methodScanner) {
+    private static String chooseBread(Scanner methodScanner) {
         String breadType;
         boolean breakPoint = true;
         do {
@@ -181,7 +186,7 @@ public class SandwhichScreen {
                 case "2" -> breadType = "wheat";
                 case "3" -> breadType = "Rye";
                 case "4" -> breadType = "wrap";
-          `      default -> {
+                default -> {
                     System.out.println("invalid input");
                     yield "";
                 }

@@ -2,7 +2,7 @@ package models;
 
 import java.math.BigDecimal;
 
-public enum Cheese {
+public enum Cheese implements ToppingOption {
     AMERICAN("American"),
     PROVOLONE("Provolone"),
     CHEDDAR("Cheddar"),
@@ -13,5 +13,15 @@ public enum Cheese {
 
     Cheese(String option) {
         this.name = option;
+    }
+
+    @Override
+    public String getName() {
+        return this.name;
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+        return BASE_PRICE;
     }
 }

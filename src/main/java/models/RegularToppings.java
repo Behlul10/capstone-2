@@ -2,7 +2,7 @@ package models;
 
 import java.math.BigDecimal;
 
-public enum RegularToppings {
+public enum RegularToppings implements ToppingOption {
     LETTUCE("Lettuce"),
     Peppers("Peppers"),
     ONIONS("Onions"),
@@ -18,5 +18,15 @@ public enum RegularToppings {
 
     RegularToppings(String option) {
         this.name = option;
+    }
+
+    @Override
+    public String getName() {
+        return this.name;
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+        return BASE_PRICE;
     }
 }

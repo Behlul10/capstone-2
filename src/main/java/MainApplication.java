@@ -8,10 +8,6 @@ public class MainApplication {
 
     public static void main(String[] args) {
         Scanner myScanner = new Scanner(System.in);
-        String userInput;
-        Boolean breakPoint = false;
-        do{
         HomeScreen.displayHomeScreen(myScanner);
-        } while(breakPoint);
     }
 }

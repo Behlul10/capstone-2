@@ -6,7 +6,7 @@ public class HomeScreen {
     public static void displayHomeScreen(Scanner methodScanner){
         Boolean breakPoint = false;
         do{
-        String homeScreen = String.format("""
+            System.out.println("""
                 Hello! Would you like to 
                 1) Make a new order
                 0) Exit
