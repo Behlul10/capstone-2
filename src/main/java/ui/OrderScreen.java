@@ -20,8 +20,8 @@ public class OrderScreen {
             userInput = methodScanner.nextLine();
             switch (userInput) {
                 case "1" -> SandwhichScreen.displaySandwhichScreen(methodScanner);
-                case "2" -> DrinkScreen.displayDrinkScreen();
-                case "3" -> ChipsScreen.displayChipsScreen();
+                case "2" -> DrinkScreen.displayDrinkScreen(methodScanner);
+                case "3" -> ChipsScreen.displayChipsScreen(methodScanner);
                 case "4" -> CheckoutScreen.displayCheckoutScreen();
                 case "0" -> {
                     return;
@@ -30,6 +30,4 @@ public class OrderScreen {
             }
         } while (true);
     }
-
-
 }

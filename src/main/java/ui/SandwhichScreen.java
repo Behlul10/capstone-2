@@ -7,10 +7,10 @@ import java.util.Scanner;
 
 public class SandwhichScreen {
     public static ArrayList displaySandwhichScreen(Scanner methodScanner) {
-        ArrayList finalResult = null;
-        String breadType = chooseBread(methodScanner);
+        ArrayList finalResult = new ArrayList<>();
+        Bread breadType = chooseBread(methodScanner);
         finalResult.add(breadType);
-        int breadSize = breadSizeOption(methodScanner);
+        BreadSize breadSize = breadSizeOption(methodScanner);
         finalResult.add(breadSize);
         Boolean isToast = getToast(methodScanner);
         finalResult.add(isToast);
@@ -18,8 +18,7 @@ public class SandwhichScreen {
     }
 
     private static Boolean getToast(Scanner methodScanner) {
-        Boolean breakPoint = true;
-        Boolean isToast;
+        Boolean isToast = null;
         do {
             System.out.println("Would you like a toasted Sandwich? Y/n");
             String userInput = methodScanner.nextLine();
@@ -31,10 +30,7 @@ public class SandwhichScreen {
                     yield null;
                 }
             };
-            if (isToast || !isToast) {
-                breakPoint = false;
-            }
-        } while(breakPoint);
+        } while(isToast == null);
         return isToast;
     }
 
@@ -146,54 +142,46 @@ public class SandwhichScreen {
         return picked;
     }
 
-    private static int breadSizeOption(Scanner methodScanner) {
-        int size = 0;
+    private static BreadSize breadSizeOption(Scanner methodScanner) {
+        int userInput = 0;
+        BreadSize picked = null;
         do {
-            System.out.println("""
-                    Sandwhich size:
-                    1) 4"
-                    2) 8"
-                    3) 12"
-                    """);
-            String userInput = methodScanner.nextLine();
-            size = switch (userInput) {
-                case "1" -> 4;
-                case "2" -> 8;
-                case "3" -> 12;
-                default -> {
-                    System.out.println("TRY AGAIN!");
-                    yield 0;
-                }
-            };
-        } while (size == 0);
-        return size;
+            for (int i = 0; i < BreadSize.values().length; i++) {
+                System.out.println((i + 1) + ") " + BreadSize.values()[i]);
+            }
+            try{
+                userInput = Integer.parseInt(methodScanner.nextLine());
+            } catch(NumberFormatException e) {
+                System.out.println("Better Luck Typing next Time :P");
+            }
+            if (userInput >= 1 && userInput <= Sauce.values().length){
+                picked = BreadSize.values()[userInput - 1];
+            } else {
+                System.out.println("TRY AGAIN!!!");
+            }
+
+        } while (picked == null);
+        return picked;
     }
 
-    private static String chooseBread(Scanner methodScanner) {
-        String breadType;
-        boolean breakPoint = true;
+    private static Bread chooseBread(Scanner methodScanner) {
+        Bread picked = null;
+        int userInput = 0;
         do {
-            System.out.println("""
-                    what type of bread would you like?
-                    1) white
-                    2) Wheat
-                    3) Rye
-                    4) Wrap
-                    """);
-            String userInput = methodScanner.nextLine();
-            breadType = switch (userInput) {
-                case "1" -> "white";
-                case "2" -> breadType = "wheat";
-                case "3" -> breadType = "Rye";
-                case "4" -> breadType = "wrap";
-                default -> {
-                    System.out.println("invalid input");
-                    yield "";
-                }
-            };
-        } while (breadType.isEmpty());
-        return breadType;
+            for (int i = 0; i < Bread.values().length; i++) {
+                System.out.println((i+1) + ") " + Bread.values()[i]);
+            }
+            try {
+                userInput = Integer.parseInt(methodScanner.nextLine());
+            } catch (NumberFormatException e){
+                System.out.println("Better Luck Typing next Time :P");
+            }
+            if (userInput >= 1 && userInput <= Bread.values().length){
+                picked = Bread.values()[userInput - 1];
+            } else {
+                System.out.println("TRY AGAIN!!!");
+            }
+        } while (picked == null);
+        return picked;
     }
-
-
 }
