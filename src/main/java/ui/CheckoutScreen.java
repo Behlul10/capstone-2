@@ -6,21 +6,27 @@ import models.Item;
 import java.util.Scanner;
 
 public class CheckoutScreen {
-    public static void displayCheckoutScreen(Cart userCart, Scanner methodScanner){
+    public static boolean displayCheckoutScreen(Cart userCart, Scanner methodScanner) {
         String userInput;
         System.out.println("--- CHECK IT OUT ---");
+        Boolean gotCorrectAnswer = null;
         for (Item item : userCart.items()) {
             System.out.println(item.getName() + " | $" + item.getValue());
         }
         System.out.println("TOTAL: $" + userCart.CalculateTotalCost());
-        System.out.println("Would you like to complete your purchase? Y/n");
-        userInput = methodScanner.nextLine();
-        if (userInput.equalsIgnoreCase("y")) {
-            //call recipt writer
-        } else {
-            return;
-        }
-
+        do {
+            System.out.println("Would you like to complete your purchase? Y/n");
+            userInput = methodScanner.nextLine();
+            if (userInput.equalsIgnoreCase("y")) {
+                //TODO: call recipt writer
+                gotCorrectAnswer = true;
+            } else if (userInput.equalsIgnoreCase("n")){
+                gotCorrectAnswer = false;
+            } else {
+                System.out.println("BAD INPUT!!!");
+            }
+        } while (gotCorrectAnswer == null);
+        return gotCorrectAnswer;
     }
 
 }

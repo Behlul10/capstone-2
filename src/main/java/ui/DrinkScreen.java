@@ -10,11 +10,7 @@ import java.util.Scanner;
 public class DrinkScreen {
     public static Drink displayDrinkScreen(Scanner methodScanner) {
         do {
-            try {
-                return new Drink(getDrinkName(methodScanner), getDrinkSize(methodScanner));
-            } catch () {
-                System.out.println("TRY AGAIN!");
-            }
+            return new Drink(getDrinkName(methodScanner), getDrinkSize(methodScanner));
         } while (true);
     }
 
@@ -52,7 +48,7 @@ public class DrinkScreen {
             } catch (NumberFormatException e) {
                 System.out.println("TRY ONE MORE TIME!");
             }
-            if (userInput >= 1 && userInput <= DrinkOption.values().length) {
+            if (userInput >= 1 && userInput <= DrinkSize.values().length) {
                 pickedSize = DrinkSize.values()[userInput - 1];
             } else {
                 System.out.println("TRY AGAIN!!!");
