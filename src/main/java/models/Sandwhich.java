@@ -17,15 +17,8 @@ public class Sandwhich implements Item {
         this.isToasted = isToasted;
         this.price = breadSize.getPrice();
         for (Topping item : toppingOptions){
-            this.price = this.price.add(item.getPrice());
+            this.price = this.price.add(item.getPrice().multiply(BigDecimal.valueOf(breadSize.getMultiplier())));
         }
-    }
-
-    public void toastSandwhich() {
-        //toastey toast
-    }
-    public void addToppings(Topping topping){
-        //add topping to the top
     }
 
     @Override

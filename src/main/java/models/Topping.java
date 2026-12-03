@@ -11,7 +11,6 @@ public class Topping {
     private Enum toppingType;
 
     public Topping(ToppingOption option) {
-        //this is a Meart toppign
         this.option = option;
         this.name = option.getName();
     }

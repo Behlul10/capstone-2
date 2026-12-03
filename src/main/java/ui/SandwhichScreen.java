@@ -27,7 +27,7 @@ public class SandwhichScreen {
                     yield null;
                 }
             };
-        } while(isToast == null);
+        } while (isToast == null);
         return isToast;
     }
 
@@ -51,7 +51,8 @@ public class SandwhichScreen {
                 case "4" -> allToppings.add(new Topping(sauceMenu(methodScanner)));
                 case "5" -> breakPoint = false;
                 default -> System.out.println("Try Again! Invalid selection! NOT ON THE TABLE!");
-            };
+            }
+            ;
         } while (breakPoint);
         return allToppings;
     }
@@ -61,19 +62,19 @@ public class SandwhichScreen {
         Meat picked = null;
         do {
             for (int i = 0; i < Meat.values().length; i++) {
-                System.out.println((i + 1 )+") " + Meat.values()[i]); //loops through each Meat Enum
+                System.out.println((i + 1) + ") " + Meat.values()[i]); //loops through each Meat Enum
             }
-            try{
+            try {
                 userInput = Integer.parseInt(methodScanner.nextLine());
-            } catch(NumberFormatException e) {
+            } catch (NumberFormatException e) {
                 System.out.println("Better Luck Typing Next time :)");
             }
-            if (userInput >= 1 && userInput <= Meat.values().length){
-                picked = Meat.values()[ userInput - 1 ];
+            if (userInput >= 1 && userInput <= Meat.values().length) {
+                picked = Meat.values()[userInput - 1];
             } else {
                 System.out.println("Try Again!");
             }
-        } while(picked == null);
+        } while (picked == null);
         return picked;
     }
 
@@ -83,16 +84,16 @@ public class SandwhichScreen {
         do {
             for (int i = 0; i < Cheese.values().length; i++) {
                 System.out.println(i + 1 + ") " + Cheese.values()[i]);
-                try {
-                    userInput = Integer.parseInt(methodScanner.nextLine());
-                } catch (NumberFormatException e) {
-                    System.out.println("Better Luck Typing Next time :D");
-                }
-                if (userInput >= 1 && userInput <= Cheese.values().length){
-                    picked = Cheese.values()[ userInput - 1];
-                } else {
-                    System.out.println("Try Again!");
-                }
+            }
+            try {
+                userInput = Integer.parseInt(methodScanner.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println("Better Luck Typing Next time :D");
+            }
+            if (userInput >= 1 && userInput <= Cheese.values().length) {
+                picked = Cheese.values()[userInput - 1];
+            } else {
+                System.out.println("Try Again!");
             }
         } while (picked == null);
         return picked;
@@ -107,12 +108,12 @@ public class SandwhichScreen {
             }
             try {
                 userInput = Integer.parseInt(methodScanner.nextLine());
-            } catch (NumberFormatException e){
+            } catch (NumberFormatException e) {
                 System.out.println("Better Luck Typing next Time :]");
             }
-            if(userInput >= 1 && userInput <= RegularToppings.values().length){
+            if (userInput >= 1 && userInput <= RegularToppings.values().length) {
                 picked = RegularToppings.values()[userInput - 1];
-            } else{
+            } else {
                 System.out.println("TRY AGAIN!!");
             }
         } while (picked == null);
@@ -126,17 +127,17 @@ public class SandwhichScreen {
             for (int i = 0; i < Sauce.values().length; i++) {
                 System.out.println((i + 1) + ") " + Sauce.values()[i]);
             }
-            try{
+            try {
                 userInput = Integer.parseInt(methodScanner.nextLine());
-            } catch(NumberFormatException e) {
+            } catch (NumberFormatException e) {
                 System.out.println("Better Luck Typing next Time :P");
             }
-            if (userInput >= 1 && userInput <= Sauce.values().length){
+            if (userInput >= 1 && userInput <= Sauce.values().length) {
                 picked = Sauce.values()[userInput - 1];
             } else {
                 System.out.println("TRY AGAIN!!!");
             }
-        } while(picked == null);
+        } while (picked == null);
         return picked;
     }
 
@@ -147,12 +148,12 @@ public class SandwhichScreen {
             for (int i = 0; i < BreadSize.values().length; i++) {
                 System.out.println((i + 1) + ") " + BreadSize.values()[i]);
             }
-            try{
+            try {
                 userInput = Integer.parseInt(methodScanner.nextLine());
-            } catch(NumberFormatException e) {
+            } catch (NumberFormatException e) {
                 System.out.println("Better Luck Typing next Time :P");
             }
-            if (userInput >= 1 && userInput <= BreadSize.values().length){
+            if (userInput >= 1 && userInput <= BreadSize.values().length) {
                 picked = BreadSize.values()[userInput - 1];
             } else {
                 System.out.println("TRY AGAIN!!!");
@@ -167,14 +168,14 @@ public class SandwhichScreen {
         int userInput = 0;
         do {
             for (int i = 0; i < Bread.values().length; i++) {
-                System.out.println((i+1) + ") " + Bread.values()[i]);
+                System.out.println((i + 1) + ") " + Bread.values()[i]);
             }
             try {
                 userInput = Integer.parseInt(methodScanner.nextLine());
-            } catch (NumberFormatException e){
+            } catch (NumberFormatException e) {
                 System.out.println("Better Luck Typing next Time :P");
             }
-            if (userInput >= 1 && userInput <= Bread.values().length){
+            if (userInput >= 1 && userInput <= Bread.values().length) {
                 picked = Bread.values()[userInput - 1];
             } else {
                 System.out.println("TRY AGAIN!!!");

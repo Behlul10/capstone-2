@@ -2,7 +2,6 @@ package util;
 
 import models.Cart;
 import models.Item;
-
 import java.io.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -10,10 +9,8 @@ import java.time.format.DateTimeFormatter;
 public class MakeReceipt {
 
     public static void writeReceipt(Cart cart) {
-        String filePath = "src/receipts/" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd-hh:mm")) + "recipt.txt";
-
+        String filePath = "src/receipts/" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".txt";
         try {
-
             FileWriter fileWriter = new FileWriter(filePath);
             BufferedWriter bufWriter = new BufferedWriter(fileWriter);
 

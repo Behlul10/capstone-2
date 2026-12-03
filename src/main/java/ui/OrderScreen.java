@@ -25,9 +25,8 @@ public class OrderScreen {
                 case "2" -> userCart.addItem(DrinkScreen.displayDrinkScreen(methodScanner));
                 case "3" -> userCart.addItem(new Chips(ChipsScreen.displayChipsScreen(methodScanner)));
                 case "4" -> {
-                    if (CheckoutScreen.displayCheckoutScreen(userCart, methodScanner)){
-                        return;
-                    }
+                    CheckoutScreen.displayCheckoutScreen(userCart, methodScanner);
+                    return;
                 }
                 case "0" -> {
                     return;
