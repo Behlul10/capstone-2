@@ -2,7 +2,7 @@ package models;
 
 import java.math.BigDecimal;
 
-public enum BreadSize implements ToppingOption{
+public enum BreadSize{
     FOUR(4),
     EIGHT(8),
     TWELVE(12);
@@ -19,14 +19,10 @@ public enum BreadSize implements ToppingOption{
             default -> throw new IllegalStateException("Unexpected value: " + this.size);
         };
     }
-
-    @Override
-    public String getName() {
-        return null;
-    }
-
-    @Override
     public BigDecimal getPrice() {
         return this.price;
+    }
+    public int getSize(){
+        return this.size;
     }
 }

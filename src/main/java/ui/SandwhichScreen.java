@@ -6,15 +6,12 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class SandwhichScreen {
-    public static ArrayList displaySandwhichScreen(Scanner methodScanner) {
-        ArrayList finalResult = new ArrayList<>();
+    public static Sandwhich displaySandwhichScreen(Scanner methodScanner) {
         Bread breadType = chooseBread(methodScanner);
-        finalResult.add(breadType);
         BreadSize breadSize = breadSizeOption(methodScanner);
-        finalResult.add(breadSize);
+        ArrayList<Topping> otherToppings = new ArrayList<>(toppingOptions(methodScanner));
         Boolean isToast = getToast(methodScanner);
-        finalResult.add(isToast);
-        return finalResult;
+        return new Sandwhich(breadSize, breadType, isToast, otherToppings);
     }
 
     private static Boolean getToast(Scanner methodScanner) {
@@ -34,7 +31,7 @@ public class SandwhichScreen {
         return isToast;
     }
 
-    private ArrayList<Topping> toppingOptions(Scanner methodScanner) {
+    private static ArrayList<Topping> toppingOptions(Scanner methodScanner) {
         ArrayList<Topping> allToppings = new ArrayList<>();
         boolean breakPoint = true;
         do {
@@ -59,7 +56,7 @@ public class SandwhichScreen {
         return allToppings;
     }
 
-    public Meat meatMenu(Scanner methodScanner) {
+    public static Meat meatMenu(Scanner methodScanner) {
         int userInput = 0;
         Meat picked = null;
         do {
@@ -79,7 +76,8 @@ public class SandwhichScreen {
         } while(picked == null);
         return picked;
     }
-    public Cheese cheeseMenu(Scanner methodScanner) {
+
+    public static Cheese cheeseMenu(Scanner methodScanner) {
         int userInput = 0;
         Cheese picked = null;
         do {
@@ -100,7 +98,7 @@ public class SandwhichScreen {
         return picked;
     }
 
-    public RegularToppings otherMenu(Scanner methodScanner) {
+    public static RegularToppings otherMenu(Scanner methodScanner) {
         int userInput = 0;
         RegularToppings picked = null;
         do {
@@ -121,7 +119,7 @@ public class SandwhichScreen {
         return picked;
     }
 
-    public Sauce sauceMenu(Scanner methodScanner) {
+    public static Sauce sauceMenu(Scanner methodScanner) {
         int userInput = 0;
         Sauce picked = null;
         do {
@@ -154,7 +152,7 @@ public class SandwhichScreen {
             } catch(NumberFormatException e) {
                 System.out.println("Better Luck Typing next Time :P");
             }
-            if (userInput >= 1 && userInput <= Sauce.values().length){
+            if (userInput >= 1 && userInput <= BreadSize.values().length){
                 picked = BreadSize.values()[userInput - 1];
             } else {
                 System.out.println("TRY AGAIN!!!");

@@ -5,12 +5,17 @@ import java.util.ArrayList;
 
 public class Chips implements Item {
     private String nameOption;
-    private final static BigDecimal PRICE = new BigDecimal("3");
-    private final static ArrayList chipsOptions = null;
+    private ChipsOptions chipsOptions = null;
+    private BigDecimal price;
 
+    public Chips(ChipsOptions options){
+        this.chipsOptions = options;
+        this.nameOption = options.getName();
+        this.price = options.getPrice();
+    }
 
     @Override
-    public BigDecimal getValue() { return PRICE; }
+    public BigDecimal getValue() { return this.price; }
 
     @Override
     public String getName() { return this.nameOption; }

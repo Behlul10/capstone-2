@@ -1,12 +1,14 @@
 package ui;
 
-import models.Drink;
-import models.Sandwhich;
+import models.*;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class OrderScreen {
+
     public static void displayOrderScreen(Scanner methodScanner){
+        Cart userCart = new Cart();
         String userInput;
         do{
             System.out.println("""
@@ -19,10 +21,10 @@ public class OrderScreen {
                 """);
             userInput = methodScanner.nextLine();
             switch (userInput) {
-                case "1" -> SandwhichScreen.displaySandwhichScreen(methodScanner);
-                case "2" -> DrinkScreen.displayDrinkScreen(methodScanner);
-                case "3" -> ChipsScreen.displayChipsScreen(methodScanner);
-                case "4" -> CheckoutScreen.displayCheckoutScreen();
+                case "1" -> userCart.addItem(SandwhichScreen.displaySandwhichScreen(methodScanner));
+                case "2" -> userCart.addItem(DrinkScreen.displayDrinkScreen(methodScanner));
+                case "3" -> userCart.addItem(new Chips(ChipsScreen.displayChipsScreen(methodScanner)));
+                case "4" -> CheckoutScreen.displayCheckoutScreen(userCart, methodScanner);
                 case "0" -> {
                     return;
                 }

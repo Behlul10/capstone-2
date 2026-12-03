@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public enum ChipsOptions implements ToppingOption{
     DRIEDFRUIT("Dried-Fruit"),
-    POTATOE("Fried-Potato-Chips");
+    POTATO("Fried-Potato-Chips");
 
     final BigDecimal BASE_PRICE = new BigDecimal("1.50");
     private final String name;

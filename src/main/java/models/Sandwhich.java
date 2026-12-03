@@ -5,18 +5,20 @@ import java.util.ArrayList;
 
 public class Sandwhich implements Item {
     private BigDecimal price;
-    private String name;
     private Boolean isToasted;
-    private Boolean isTopping;
-    private Enum breadSizes;
-    private Enum breadTypes;
+    private final BreadSize breadSize;
+    private final Bread breadTypes;
     private ArrayList<Topping> toppings;
 
-    public void Sandwhich(String name, Enum breadSizes, Enum breadTypes, boolean isTopping){
-        this.name = name;
-        this.breadSizes = breadSizes;
+    public Sandwhich(BreadSize breadSize, Bread breadTypes, boolean isToasted, ArrayList<Topping> toppingOptions){
+        this.breadSize  = breadSize;
         this.breadTypes = breadTypes;
-        this.isTopping = isTopping;
+        this.toppings = toppingOptions;
+        this.isToasted = isToasted;
+        this.price = breadSize.getPrice();
+        for (Topping item : toppingOptions){
+            this.price = this.price.add(item.getPrice());
+        }
     }
 
     public void toastSandwhich() {
@@ -33,6 +35,10 @@ public class Sandwhich implements Item {
 
     @Override
     public String getName() {
-        return this.name;
+        if(this.isToasted){
+            return "Toasted " + this.breadSize.getSize() + " " + this.breadTypes.getName() + " Sandwich";
+        } else {
+            return this.breadSize.getSize() + " " + this.breadTypes.getName() + " Sandwich";
+        }
     }
 }
