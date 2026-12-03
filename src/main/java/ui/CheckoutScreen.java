@@ -2,6 +2,7 @@ package ui;
 
 import models.Cart;
 import models.Item;
+import util.MakeReceipt;
 
 import java.util.Scanner;
 
@@ -18,7 +19,7 @@ public class CheckoutScreen {
             System.out.println("Would you like to complete your purchase? Y/n");
             userInput = methodScanner.nextLine();
             if (userInput.equalsIgnoreCase("y")) {
-                //TODO: call recipt writer
+                MakeReceipt.writeReceipt(userCart); // write Receipt
                 gotCorrectAnswer = true;
             } else if (userInput.equalsIgnoreCase("n")){
                 gotCorrectAnswer = false;
