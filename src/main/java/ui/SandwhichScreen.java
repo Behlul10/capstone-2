@@ -53,7 +53,6 @@ public class SandwhichScreen {
                 case "5" -> breakPoint = false;
                 default -> System.out.println("Try Again! Invalid selection! NOT ON THE TABLE!");
             }
-            ;
         } while (breakPoint);
         return allToppings;
     }

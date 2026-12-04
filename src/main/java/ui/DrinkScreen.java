@@ -7,11 +7,7 @@ import models.enums.DrinkSize;
 import java.util.Scanner;
 
 public class DrinkScreen {
-    public static Drink displayDrinkScreen(Scanner methodScanner) {
-        do {
-            return new Drink(getDrinkName(methodScanner), getDrinkSize(methodScanner));
-        } while (true);
-    }
+    public static Drink displayDrinkScreen(Scanner methodScanner) { return new Drink(getDrinkName(methodScanner), getDrinkSize(methodScanner)); }
 
     private static DrinkOption getDrinkName(Scanner methodScanner) {
         int userInput = 0;
