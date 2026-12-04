@@ -46,7 +46,10 @@ public class SandwhichScreen {
                     """);
             String topping = methodScanner.nextLine();
             switch (topping) {
-                case "1" -> allToppings.add(new Topping(meatMenu(methodScanner), getIsExtra(methodScanner)));
+                case "1" -> {
+                    System.out.println("All our meets are Halal Certified!");
+                    allToppings.add(new Topping(meatMenu(methodScanner), getIsExtra(methodScanner)));
+                }
                 case "2" -> allToppings.add(new Topping(cheeseMenu(methodScanner), getIsExtra(methodScanner)));
                 case "3" -> allToppings.add(new Topping(otherMenu(methodScanner)));
                 case "4" -> allToppings.add(new Topping(sauceMenu(methodScanner)));
