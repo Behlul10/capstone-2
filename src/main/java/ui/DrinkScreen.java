@@ -14,7 +14,7 @@ public class DrinkScreen {
         DrinkOption picked = null;
         do {
             for (int i = 0; i < DrinkOption.values().length; i++) {
-                System.out.println((i + 1) + ") " + DrinkOption.values()[i]);
+                System.out.println((i + 1) + ") " + DrinkOption.values()[i].getName());
             }
             try {
                 userInput = Integer.parseInt(methodScanner.nextLine());
@@ -37,7 +37,7 @@ public class DrinkScreen {
         System.out.println("Pick a drink size, Good Human");
         do {
             for (int i = 0; i < DrinkSize.values().length; i++) {
-                System.out.println((i + 1) + ") " + DrinkSize.values()[i]);
+                System.out.println((i + 1) + ") " + DrinkSize.values()[i].getName());
             }
             try {
                 userInput = Integer.parseInt(methodScanner.nextLine());

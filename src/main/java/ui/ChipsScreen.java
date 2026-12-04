@@ -10,7 +10,7 @@ public class ChipsScreen {
         ChipsOptions picked = null;
         do {
             for (int i = 0; i < ChipsOptions.values().length; i++) {
-                System.out.println((i + 1) + ") " + ChipsOptions.values()[i]);
+                System.out.println((i + 1) + ") " + ChipsOptions.values()[i].getName());
             }
             try{
                 userInput = Integer.parseInt(methodScanner.nextLine());

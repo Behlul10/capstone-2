@@ -62,7 +62,7 @@ public class SandwhichScreen {
         Meat picked = null;
         do {
             for (int i = 0; i < Meat.values().length; i++) {
-                System.out.println((i + 1) + ") " + Meat.values()[i]); //loops through each Meat Enum
+                System.out.println((i + 1) + ") " + Meat.values()[i].getName()); //loops through each Meat Enum
             }
             try {
                 userInput = Integer.parseInt(methodScanner.nextLine());
@@ -84,7 +84,7 @@ public class SandwhichScreen {
         Cheese picked = null;
         do {
             for (int i = 0; i < Cheese.values().length; i++) {
-                System.out.println(i + 1 + ") " + Cheese.values()[i]);
+                System.out.println(i + 1 + ") " + Cheese.values()[i].getName());
             }
             try {
                 userInput = Integer.parseInt(methodScanner.nextLine());
@@ -106,7 +106,7 @@ public class SandwhichScreen {
         RegularToppings picked = null;
         do {
             for (int i = 0; i < RegularToppings.values().length; i++) {
-                System.out.println((i + 1) + ") " + RegularToppings.values()[i]);
+                System.out.println((i + 1) + ") " + RegularToppings.values()[i].getName());
             }
             try {
                 userInput = Integer.parseInt(methodScanner.nextLine());
@@ -146,7 +146,7 @@ public class SandwhichScreen {
         Sauce picked = null;
         do {
             for (int i = 0; i < Sauce.values().length; i++) {
-                System.out.println((i + 1) + ") " + Sauce.values()[i]);
+                System.out.println((i + 1) + ") " + Sauce.values()[i].getName());
             }
             try {
                 userInput = Integer.parseInt(methodScanner.nextLine());
@@ -168,7 +168,7 @@ public class SandwhichScreen {
         BreadSize picked = null;
         do {
             for (int i = 0; i < BreadSize.values().length; i++) {
-                System.out.println((i + 1) + ") " + BreadSize.values()[i]);
+                System.out.println((i + 1) + ") " + BreadSize.values()[i].getSize());
             }
             try {
                 userInput = Integer.parseInt(methodScanner.nextLine());
@@ -191,7 +191,7 @@ public class SandwhichScreen {
         int userInput = 0;
         do {
             for (int i = 0; i < Bread.values().length; i++) {
-                System.out.println((i + 1) + ") " + Bread.values()[i]);
+                System.out.println((i + 1) + ") " + Bread.values()[i].getName());
             }
             try {
                 userInput = Integer.parseInt(methodScanner.nextLine());

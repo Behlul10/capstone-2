@@ -23,4 +23,8 @@ public enum DrinkSize {
     public BigDecimal getPrice() {
         return this.price;
     }
+
+    public String getName(){
+        return this.size;
+    }
 }
