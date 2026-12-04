@@ -1,5 +1,8 @@
 package models;
 
+import models.enums.Bread;
+import models.enums.BreadSize;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 
@@ -28,10 +31,14 @@ public class Sandwhich implements Item {
 
     @Override
     public String getName() {
+        StringBuilder name = new StringBuilder();
+        for (Topping item : this.toppings) {
+            name.append(" ").append(item.getName());
+        }
         if(this.isToasted){
-            return "Toasted " + this.breadSize.getSize() + " " + this.breadTypes.getName() + " Sandwich";
+            return "Toasted " + this.breadSize.getSize() + " inch " + this.breadTypes.getName() + " Sandwich with " + name;
         } else {
-            return this.breadSize.getSize() + " " + this.breadTypes.getName() + " Sandwich";
+            return this.breadSize.getSize() + " inch " + this.breadTypes.getName() + " Sandwich with " + name;
         }
     }
 }

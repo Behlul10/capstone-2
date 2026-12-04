@@ -1,7 +1,9 @@
 package models;
 
+import models.enums.DrinkOption;
+import models.enums.DrinkSize;
+
 import java.math.BigDecimal;
-import java.util.ArrayList;
 
 public class Drink implements Item {
     private BigDecimal price;

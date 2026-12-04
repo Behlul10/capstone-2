@@ -1,6 +1,6 @@
 package ui;
 
-import models.ChipsOptions;
+import models.enums.ChipsOptions;
 
 import java.util.Scanner;
 

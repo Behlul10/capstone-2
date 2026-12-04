@@ -1,6 +1,4 @@
-package models;
-
-import java.math.BigDecimal;
+package models.enums;
 
 public enum DrinkOption {
     ARABCOLA("Arab-Cola"),

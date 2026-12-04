@@ -1,7 +1,8 @@
 package models;
 
+import models.enums.ChipsOptions;
+
 import java.math.BigDecimal;
-import java.util.ArrayList;
 
 public class Chips implements Item {
     private String nameOption;

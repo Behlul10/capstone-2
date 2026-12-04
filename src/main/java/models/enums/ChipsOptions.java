@@ -1,8 +1,10 @@
-package models;
+package models.enums;
+
+import models.ToppingOption;
 
 import java.math.BigDecimal;
 
-public enum ChipsOptions implements ToppingOption{
+public enum ChipsOptions implements ToppingOption {
     DRIEDFRUIT("Dried-Fruit"),
     POTATO("Fried-Potato-Chips");
 

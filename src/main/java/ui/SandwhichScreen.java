@@ -1,6 +1,7 @@
 package ui;
 
 import models.*;
+import models.enums.*;
 
 import java.util.ArrayList;
 import java.util.Scanner;

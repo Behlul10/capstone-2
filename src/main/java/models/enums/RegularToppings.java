@@ -1,4 +1,6 @@
-package models;
+package models.enums;
+
+import models.ToppingOption;
 
 import java.math.BigDecimal;
 

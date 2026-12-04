@@ -1,10 +1,9 @@
 package ui;
 
 import models.Drink;
-import models.DrinkOption;
-import models.DrinkSize;
+import models.enums.DrinkOption;
+import models.enums.DrinkSize;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
 public class DrinkScreen {
