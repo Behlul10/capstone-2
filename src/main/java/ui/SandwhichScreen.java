@@ -46,8 +46,8 @@ public class SandwhichScreen {
                     """);
             String topping = methodScanner.nextLine();
             switch (topping) {
-                case "1" -> allToppings.add(new Topping(meatMenu(methodScanner)));
-                case "2" -> allToppings.add(new Topping(cheeseMenu(methodScanner)));
+                case "1" -> allToppings.add(new Topping(meatMenu(methodScanner), getIsExtra(methodScanner)));
+                case "2" -> allToppings.add(new Topping(cheeseMenu(methodScanner), getIsExtra(methodScanner)));
                 case "3" -> allToppings.add(new Topping(otherMenu(methodScanner)));
                 case "4" -> allToppings.add(new Topping(sauceMenu(methodScanner)));
                 case "5" -> breakPoint = false;
@@ -69,6 +69,7 @@ public class SandwhichScreen {
                 userInput = Integer.parseInt(methodScanner.nextLine());
             } catch (NumberFormatException e) {
                 System.out.println("Better Luck Typing Next time :)");
+                continue;
             }
             if (userInput >= 1 && userInput <= Meat.values().length) {
                 picked = Meat.values()[userInput - 1];
@@ -90,6 +91,7 @@ public class SandwhichScreen {
                 userInput = Integer.parseInt(methodScanner.nextLine());
             } catch (NumberFormatException e) {
                 System.out.println("Better Luck Typing Next time :D");
+                continue;
             }
             if (userInput >= 1 && userInput <= Cheese.values().length) {
                 picked = Cheese.values()[userInput - 1];
@@ -111,6 +113,7 @@ public class SandwhichScreen {
                 userInput = Integer.parseInt(methodScanner.nextLine());
             } catch (NumberFormatException e) {
                 System.out.println("Better Luck Typing next Time :]");
+                continue;
             }
             if (userInput >= 1 && userInput <= RegularToppings.values().length) {
                 picked = RegularToppings.values()[userInput - 1];
@@ -119,6 +122,24 @@ public class SandwhichScreen {
             }
         } while (picked == null);
         return picked;
+    }
+
+    private static boolean getIsExtra(Scanner methodScanner) {
+        do {
+            System.out.println("Would you like extra? Y/n");
+            String userInput = methodScanner.nextLine();
+            switch (userInput.toLowerCase()) {
+                case "y" -> {
+                    return true;
+                }
+                case "n" -> {
+                    return false;
+                }
+                default -> {
+                    System.out.println("Invalid Option!");
+                }
+            }
+        } while (true);
     }
 
     public static Sauce sauceMenu(Scanner methodScanner) {
@@ -132,6 +153,7 @@ public class SandwhichScreen {
                 userInput = Integer.parseInt(methodScanner.nextLine());
             } catch (NumberFormatException e) {
                 System.out.println("Better Luck Typing next Time :P");
+                continue;
             }
             if (userInput >= 1 && userInput <= Sauce.values().length) {
                 picked = Sauce.values()[userInput - 1];
@@ -153,6 +175,7 @@ public class SandwhichScreen {
                 userInput = Integer.parseInt(methodScanner.nextLine());
             } catch (NumberFormatException e) {
                 System.out.println("Better Luck Typing next Time :P");
+                continue;
             }
             if (userInput >= 1 && userInput <= BreadSize.values().length) {
                 picked = BreadSize.values()[userInput - 1];
@@ -175,6 +198,7 @@ public class SandwhichScreen {
                 userInput = Integer.parseInt(methodScanner.nextLine());
             } catch (NumberFormatException e) {
                 System.out.println("Better Luck Typing next Time :P");
+                continue;
             }
             if (userInput >= 1 && userInput <= Bread.values().length) {
                 picked = Bread.values()[userInput - 1];

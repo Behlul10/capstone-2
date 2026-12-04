@@ -24,6 +24,7 @@ public class DrinkScreen {
                 userInput = Integer.parseInt(methodScanner.nextLine());
             } catch (NumberFormatException e) {
                 System.out.println("Better Luck Typing next Time :P");
+                continue;
             }
             if (userInput >= 1 && userInput <= DrinkOption.values().length) {
                 picked = DrinkOption.values()[userInput - 1];
@@ -46,6 +47,7 @@ public class DrinkScreen {
                 userInput = Integer.parseInt(methodScanner.nextLine());
             } catch (NumberFormatException e) {
                 System.out.println("TRY ONE MORE TIME!");
+                continue;
             }
             if (userInput >= 1 && userInput <= DrinkSize.values().length) {
                 pickedSize = DrinkSize.values()[userInput - 1];

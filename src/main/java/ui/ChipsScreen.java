@@ -16,6 +16,7 @@ public class ChipsScreen {
                 userInput = Integer.parseInt(methodScanner.nextLine());
             } catch(NumberFormatException e) {
                 System.out.println("Better Luck Typing next Time :P");
+                continue;
             }
             if (userInput >= 1 && userInput <= ChipsOptions.values().length){
                 picked = ChipsOptions.values()[userInput - 1];
