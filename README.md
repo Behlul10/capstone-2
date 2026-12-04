@@ -33,3 +33,5 @@ This is a Deli Point Of Sale System application where you the user can select it
             │   └───util
             └───resources
 ```
+## Digram
+![Class Diagram](src/main/resources/Capstone-2-UML.png)
