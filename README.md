@@ -22,7 +22,7 @@ This is a Deli Point Of Sale System application where you the user can select it
 
 ## Repo Layout
 ```text
-└───capstone-2
+────capstone-2
     ├───.idea
     └───src
         └───main
