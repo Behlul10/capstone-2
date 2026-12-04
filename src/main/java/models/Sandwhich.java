@@ -32,13 +32,16 @@ public class Sandwhich implements Item {
     @Override
     public String getName() {
         StringBuilder name = new StringBuilder();
+        if (!this.toppings.isEmpty()){
+            name.append(" with");
+        }
         for (Topping item : this.toppings) {
             name.append(" ").append(item.getName());
         }
         if(this.isToasted){
-            return "Toasted " + this.breadSize.getSize() + " inch " + this.breadTypes.getName() + " Sandwich with " + name;
+            return "Toasted " + this.breadSize.getSize() + " inch " + this.breadTypes.getName() + " Sandwich" + name;
         } else {
-            return this.breadSize.getSize() + " inch " + this.breadTypes.getName() + " Sandwich with " + name;
+            return this.breadSize.getSize() + " inch " + this.breadTypes.getName() + " Sandwich" + name;
         }
     }
 }
