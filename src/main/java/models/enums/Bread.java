@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 public enum Bread implements ToppingOption {
     WHITE("White"),
     WHEAT("Wheat"),
-    RYE("RYE"),
+    RYE("Rye"),
     WRAP("Wrap");
 
     final BigDecimal BASE_PRICE = new BigDecimal("5.5");

@@ -15,7 +15,7 @@ public class Drink implements Item {
         this.drinkSize = size;
         this.drinkOption = flavor;
         this.price = size.getPrice();
-        this.name = size + " " + drinkOption.getName();
+        this.name = size.getName() + " " + drinkOption.getName();
     }
 
     @Override

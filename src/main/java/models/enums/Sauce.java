@@ -5,12 +5,12 @@ import models.ToppingOption;
 import java.math.BigDecimal;
 
 public enum Sauce implements ToppingOption {
-    MAYO("mayo"),
-    MUSTARD("mustard"),
-    KETCHUP("ketchup"),
-    ITALIAN("italian"),
-    THOUSAND("thousand"),
-    VINAIGRETTE("vinaigrette");
+    MAYO("Mayo"),
+    MUSTARD("Mustard"),
+    KETCHUP("Ketchup"),
+    ITALIAN("Italian"),
+    THOUSAND("Thousand"),
+    VINAIGRETTE("Vinaigrette");
 
     final BigDecimal BASE_PRICE = new BigDecimal("0");
     private final String name;

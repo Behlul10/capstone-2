@@ -8,9 +8,9 @@ public enum Meat implements ToppingOption {
     STEAK("Steak"),
     HAM("Ham"),
     SALAMI("Salami"),
-    ROASTBEEF("Roast-Beef"),
+    ROASTBEEF("Roast Beef"),
     CHICKEN("Chicken"),
-    TURKEYBACON("Turkey-Bacon");
+    TURKEYBACON("Turkey Bacon");
 
     final BigDecimal BASE_PRICE = new BigDecimal("1.00");
     private final String name;

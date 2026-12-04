@@ -1,11 +1,11 @@
 package models.enums;
 
 public enum DrinkOption {
-    ARABCOLA("Arab-Cola"),
+    ARABCOLA("Arab Cola"),
     GAZOZ("Gazoz"),
     AYRAN("Ayran"),
     SALEP("Salep"),
-    HOTCOCOA("Hot-Chocolate");
+    HOTCOCOA("Hot Chocolate");
 
     private final String name;
 
